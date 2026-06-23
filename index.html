@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AURUM — Ultra-Luxury Hotel & Residences</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">AURUM</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-text">Luxury Redefined · Est. MMXXIV</div>
+</div>
+
+<!-- NAV OVERLAY -->
+<div id="nav-overlay">
+  <div class="overlay-close" onclick="toggleOverlay()">✕</div>
+  <ul class="overlay-links">
+    <li><a href="#suites" onclick="toggleOverlay()">Suites</a></li>
+    <li><a href="#tour" onclick="toggleOverlay()">Virtual Tour</a></li>
+    <li><a href="#dining" onclick="toggleOverlay()">Dining</a></li>
+    <li><a href="#spa" onclick="toggleOverlay()">Spa & Wellness</a></li>
+    <li><a href="#booking" onclick="toggleOverlay()">Reserve</a></li>
+  </ul>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">AURUM</a>
+  <ul class="nav-links">
+    <li><a href="#suites">Suites</a></li>
+    <li><a href="#tour">Virtual Tour</a></li>
+    <li><a href="#dining">Dining</a></li>
+    <li><a href="#spa">Spa</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+  </ul>
+  <button class="nav-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Reserve Now</button>
+  <div class="hamburger" id="hamburger" onclick="toggleOverlay()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════
+     HERO
+═══════════════════════════════════ -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-bg-overlay"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Aurum · Mumbai · Est. MMXXIV</p>
+    <h1 class="hero-title">
+      Experience Hospitality<br><em>Beyond Imagination</em>
+    </h1>
+    <p class="hero-sub">Where architecture meets soul · 248 suites above the world</p>
+    <button class="hero-cta" onclick="document.getElementById('suites').scrollIntoView({behavior:'smooth'})">
+      Explore More
+      <span class="cta-arrow"></span>
+    </button>
+  </div>
+
+  <div class="scroll-ind">
+    <div class="scroll-line"></div>
+    <div class="scroll-text">Scroll to discover</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     SUITES
+═══════════════════════════════════ -->
+<section id="suites">
+  <div class="suites-header">
+    <div>
+      <div class="section-eyebrow reveal">Accommodations</div>
+      <h2 class="section-title reveal reveal-delay-1">Curated <em>Suites</em><br>& Residences</h2>
+    </div>
+    <div>
+      <p class="section-desc reveal reveal-delay-2">Each suite is an architectural statement — a private sanctuary where natural materials, curated art, and the endless expanse of the Arabian Sea converge in perfect harmony.</p>
+      <div class="gold-divider reveal reveal-delay-3"></div>
+    </div>
+  </div>
+
+  <div class="suites-grid">
+    <!-- Suite 1 -->
+    <div class="suite-card reveal">
+      <div class="suite-visual">
+        <div class="suite-3d">
+          <div class="room-scene room-1">
+            <div class="window-glow"></div>
+            <div class="floor-reflect"></div>
+            <div class="bed"></div>
+          </div>
+        </div>
+        <button class="suite-hover-btn">View Suite →</button>
+      </div>
+      <div class="suite-info">
+        <div class="suite-category">Presidential · Floor 68</div>
+        <div class="suite-name">The Aurum Suite</div>
+        <div class="suite-detail">320 m² · Private terrace · Personal butler · Arabian Sea views</div>
+        <div class="suite-price">
+          <span class="suite-price-from">From</span>
+          <span class="suite-price-amt">$4,800</span>
+          <span class="suite-price-per">/ night</span>
+        </div>
+      </div>
+    </div>
+    <!-- Suite 2 -->
+    <div class="suite-card reveal reveal-delay-1">
+      <div class="suite-visual">
+        <div class="suite-3d">
+          <div class="room-scene room-2">
+            <div class="window-glow" style="left:10%;right:auto;"></div>
+            <div class="floor-reflect"></div>
+            <div class="bed"></div>
+          </div>
+        </div>
+        <button class="suite-hover-btn">View Suite →</button>
+      </div>
+      <div class="suite-info">
+        <div class="suite-category">Garden · Ground Level</div>
+        <div class="suite-name">Monsoon Garden Villa</div>
+        <div class="suite-detail">180 m² · Private garden · Plunge pool · Bandra creek views</div>
+        <div class="suite-price">
+          <span class="suite-price-from">From</span>
+          <span class="suite-price-amt">$2,400</span>
+          <span class="suite-price-per">/ night</span>
+        </div>
+      </div>
+    </div>
+    <!-- Suite 3 -->
+    <div class="suite-card reveal reveal-delay-2">
+      <div class="suite-visual">
+        <div class="suite-3d">
+          <div class="room-scene room-3">
+            <div class="window-glow" style="width:50%;left:25%;right:auto;"></div>
+            <div class="floor-reflect"></div>
+            <div class="bed"></div>
+          </div>
+        </div>
+        <button class="suite-hover-btn">View Suite →</button>
+      </div>
+      <div class="suite-info">
+        <div class="suite-category">Penthouse · Floors 72–73</div>
+        <div class="suite-name">Sky Penthouse</div>
+        <div class="suite-detail">560 m² · Dual-level · Rooftop pool · 360° panoramas</div>
+        <div class="suite-price">
+          <span class="suite-price-from">From</span>
+          <span class="suite-price-amt">$12,000</span>
+          <span class="suite-price-per">/ night</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     3D VIRTUAL TOUR
+═══════════════════════════════════ -->
+<section id="tour">
+  <div class="tour-canvas-wrap reveal">
+    <canvas id="tour-canvas"></canvas>
+    <div class="tour-corner tl"></div>
+    <div class="tour-corner tr"></div>
+    <div class="tour-corner bl"></div>
+    <div class="tour-corner br"></div>
+    <div class="tour-canvas-label">
+      <div class="tour-dot"></div>
+      Interactive · Drag to rotate
+    </div>
+  </div>
+
+  <div class="tour-content reveal reveal-delay-1">
+    <div class="section-eyebrow">Virtual Experience</div>
+    <h2 class="section-title">Explore Every<br><em>Corner</em> of Aurum</h2>
+    <p class="section-desc">Navigate through our hotel with an immersive 3D journey. Rotate the model, discover hidden details, and envision your stay before you arrive.</p>
+
+    <div class="tour-tabs">
+      <button class="tour-tab active" onclick="setTourTab(this,'lobby')">Lobby</button>
+      <button class="tour-tab" onclick="setTourTab(this,'suite')">Suites</button>
+      <button class="tour-tab" onclick="setTourTab(this,'rooftop')">Rooftop</button>
+      <button class="tour-tab" onclick="setTourTab(this,'spa')">Spa</button>
+    </div>
+
+    <div class="tour-stats">
+      <div class="tour-stat reveal">
+        <div class="stat-num" data-count="248">0</div>
+        <div class="stat-label">Luxury Suites</div>
+      </div>
+      <div class="tour-stat reveal reveal-delay-1">
+        <div class="stat-num" data-count="73">0</div>
+        <div class="stat-label">Floors High</div>
+      </div>
+      <div class="tour-stat reveal reveal-delay-2">
+        <div class="stat-num" data-count="12">0</div>
+        <div class="stat-label">Restaurants</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     AMENITIES
+═══════════════════════════════════ -->
+<section id="amenities">
+  <div class="amenities-header">
+    <div class="section-eyebrow reveal" style="justify-content:center;"><span></span></div>
+    <h2 class="section-title reveal" style="text-align:center;">Unparalleled <em>Amenities</em></h2>
+    <p class="section-desc reveal reveal-delay-1" style="text-align:center;margin:0 auto;">Every detail of your stay has been considered, curated, and crafted to exceed expectation.</p>
+  </div>
+  <div class="amenities-grid">
+    <div class="amenity-item reveal">
+      <div class="amenity-icon">🏊</div>
+      <div class="amenity-name">Infinity Pools</div>
+      <p class="amenity-desc">Three horizon-edge pools including a rooftop infinity pool at 330 metres above sea level.</p>
+    </div>
+    <div class="amenity-item reveal reveal-delay-1">
+      <div class="amenity-icon">🍷</div>
+      <div class="amenity-name">Wine Cellar</div>
+      <p class="amenity-desc">An underground cellar housing over 18,000 bottles curated by our master sommelier.</p>
+    </div>
+    <div class="amenity-item reveal reveal-delay-2">
+      <div class="amenity-icon">🚁</div>
+      <div class="amenity-name">Helipad Transfers</div>
+      <p class="amenity-desc">Private helicopter arrivals and departures arranged with seamless discretion.</p>
+    </div>
+    <div class="amenity-item reveal reveal-delay-3">
+      <div class="amenity-icon">🎭</div>
+      <div class="amenity-name">Private Theatre</div>
+      <p class="amenity-desc">A 40-seat screening room available exclusively for resident guests and private events.</p>
+    </div>
+    <div class="amenity-item reveal">
+      <div class="amenity-icon">🧘</div>
+      <div class="amenity-name">Wellness Sanctuary</div>
+      <p class="amenity-desc">4,000 m² of pure wellbeing with hammams, ice baths, and holistic healing spaces.</p>
+    </div>
+    <div class="amenity-item reveal reveal-delay-1">
+      <div class="amenity-icon">🚢</div>
+      <div class="amenity-name">Yacht Concierge</div>
+      <p class="amenity-desc">Access to a fleet of private yachts for sunset cruises and island expeditions.</p>
+    </div>
+    <div class="amenity-item reveal reveal-delay-2">
+      <div class="amenity-icon">🎾</div>
+      <div class="amenity-name">Sport Facilities</div>
+      <p class="amenity-desc">World-class courts, fitness studio, and access to championship-grade equipment.</p>
+    </div>
+    <div class="amenity-item reveal reveal-delay-3">
+      <div class="amenity-icon">🌿</div>
+      <div class="amenity-name">Botanic Garden</div>
+      <p class="amenity-desc">A secret courtyard garden with 3,000 rare plant species from six continents.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     DINING
+═══════════════════════════════════ -->
+<section id="dining">
+  <div class="dining-visual reveal">
+    <div class="dining-scene">
+      <div class="dining-chandelier"></div>
+      <div class="table-scene">
+        <div class="table-top"></div>
+        <div class="candle"></div>
+        <div class="plate left"></div>
+        <div class="plate right"></div>
+      </div>
+    </div>
+  </div>
+  <div class="dining-content reveal reveal-delay-1">
+    <div class="section-eyebrow">Culinary Arts</div>
+    <h2 class="section-title">Fine <em>Dining</em><br>Reimagined</h2>
+    <p class="section-desc">Three Michelin-starred Chef Ritu Dalmia leads a culinary journey across twelve restaurants — each a world unto itself, weaving the flavours of India with global artistry.</p>
+    <div class="gold-divider"></div>
+    <div class="dining-menu-preview">
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Saffron Shorba</div>
+          <div class="menu-item-desc">Kashmiri saffron · 24k gold leaf · Truffle emulsion</div>
+        </div>
+        <div class="menu-item-price">₹8,800</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Wagyu Seekh on Marble</div>
+          <div class="menu-item-desc">Japanese A5 · Black truffle · Aged whisky reduction</div>
+        </div>
+        <div class="menu-item-price">₹22,000</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Monsoon Petit Gâteau</div>
+          <div class="menu-item-desc">72% Coorg cacao · Salted jaggery caramel · Gold dust</div>
+        </div>
+        <div class="menu-item-price">₹5,600</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     SPA
+═══════════════════════════════════ -->
+<section id="spa">
+  <div class="section-eyebrow reveal" style="justify-content:center;"><span></span></div>
+  <h2 class="section-title reveal" style="text-align:center;">Anima <em>Spa</em><br>& Wellness</h2>
+  <p class="section-desc reveal reveal-delay-1" style="text-align:center;margin:0 auto;">Ancient rituals, modern science, and rare natural ingredients. Your body and mind restored to their purest state.</p>
+
+  <div class="spa-hero-scene reveal reveal-delay-2">
+    <div class="spa-canvas">
+      <div class="spa-light"></div>
+      <div class="spa-water"></div>
+      <div class="spa-text-center" style="position:relative;z-index:2;color:var(--text-m);font-size:.8rem;line-height:1.8;">
+        ✦<br>Immerse<br>Restore<br>Transcend
+      </div>
+    </div>
+  </div>
+
+  <div class="spa-treatments">
+    <div class="treatment-card reveal">
+      <span class="treatment-icon">🪷</span>
+      <div class="treatment-name">Hammam Ritual</div>
+      <div class="treatment-dur">120 min · $380</div>
+    </div>
+    <div class="treatment-card reveal reveal-delay-1">
+      <span class="treatment-icon">🌿</span>
+      <div class="treatment-name">Forest Bathing</div>
+      <div class="treatment-dur">90 min · $280</div>
+    </div>
+    <div class="treatment-card reveal reveal-delay-2">
+      <span class="treatment-icon">💎</span>
+      <div class="treatment-name">Gold Fusion</div>
+      <div class="treatment-dur">150 min · $520</div>
+    </div>
+    <div class="treatment-card reveal reveal-delay-3">
+      <span class="treatment-icon">🌊</span>
+      <div class="treatment-name">Marine Deep</div>
+      <div class="treatment-dur">60 min · $220</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════ -->
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-eyebrow reveal">Guest Stories</div>
+    <h2 class="section-title reveal reveal-delay-1">Words from Our <em>Guests</em></h2>
+
+    <div class="testimonials-track reveal reveal-delay-2">
+      <div class="testimonial active">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">"Aurum redefined what I understood luxury to mean. Waking up to the Arabian Sea from the Presidential Suite, with Mumbai's skyline glowing at dusk — every moment felt like a dream permanently etched into my soul."</p>
+        <div class="testimonial-author">
+          <div class="author-name">Priya Mehta</div>
+          <div class="author-origin">Delhi, India · Presidential Suite</div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">"The culinary experience alone warrants the journey. The chef's tasting menu reimagining Indian flavours with French technique was the finest meal of my life. The Ayurvedic spa rituals thereafter were the perfect counterpoint."</p>
+        <div class="testimonial-author">
+          <div class="author-name">Rohan Singhania</div>
+          <div class="author-origin">London, UK · Sky Penthouse</div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">"There are hotels, and then there is Aurum Mumbai. The staff somehow anticipated every desire before it was spoken. I have stayed in the world's finest properties — none capture the soul of a city while offering such serene escape."</p>
+        <div class="testimonial-author">
+          <div class="author-name">Amara Osei</div>
+          <div class="author-origin">Accra, Ghana · Monsoon Garden Villa</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-dots">
+      <button class="tdot active" onclick="goTestimonial(0)"></button>
+      <button class="tdot" onclick="goTestimonial(1)"></button>
+      <button class="tdot" onclick="goTestimonial(2)"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     BOOKING
+═══════════════════════════════════ -->
+<section id="booking">
+  <div class="booking-inner">
+    <div class="section-eyebrow reveal" style="justify-content:center;"><span></span></div>
+    <h2 class="section-title reveal reveal-delay-1">Begin Your <em>Journey</em></h2>
+    <p class="section-desc reveal reveal-delay-2" style="margin:0 auto;text-align:center;">Reserve your sanctuary above the world. Our team will personally curate every detail of your stay.</p>
+
+    <div class="booking-form-glass reveal reveal-delay-3">
+      <div class="booking-grid">
+        <div class="booking-field">
+          <label class="booking-label">Check In</label>
+          <input type="date" class="booking-input" style="color-scheme:dark;"/>
+        </div>
+        <div class="booking-field">
+          <label class="booking-label">Check Out</label>
+          <input type="date" class="booking-input" style="color-scheme:dark;"/>
+        </div>
+        <div class="booking-field">
+          <label class="booking-label">Guests</label>
+          <select class="booking-input">
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4+ Guests</option>
+          </select>
+        </div>
+        <div class="booking-field">
+          <label class="booking-label">Suite Type</label>
+          <select class="booking-input">
+            <option>Aurum Suite</option>
+            <option>Garden Villa</option>
+            <option>Sky Penthouse</option>
+            <option>Deluxe Room</option>
+          </select>
+        </div>
+        <button class="booking-submit" onclick="handleBooking()">Check Availability →</button>
+      </div>
+      <div class="booking-note">
+        <span>✦ Complimentary breakfast</span>
+        <span>✦ Free cancellation 72h</span>
+        <span>✦ Best rate guaranteed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo">AURUM</span>
+      <p class="footer-brand p">Where the Arabian Sea meets the sky and time surrenders to beauty. Aurum Hotel & Residences, Mumbai — a sanctuary for those who seek the extraordinary.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link">ig</a>
+        <a href="#" class="social-link">fb</a>
+        <a href="#" class="social-link">tw</a>
+        <a href="#" class="social-link">li</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Experience</h4>
+      <a href="#">Suites & Villas</a>
+      <a href="#">Fine Dining</a>
+      <a href="#">Spa & Wellness</a>
+      <a href="#">Events & Weddings</a>
+      <a href="#">Virtual Tour</a>
+    </div>
+    <div class="footer-col">
+      <h4>Discover</h4>
+      <a href="#">About Aurum</a>
+      <a href="#">Architecture</a>
+      <a href="#">Sustainability</a>
+      <a href="#">Press & Awards</a>
+      <a href="#">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="#">+91 22 0000 0000</a>
+      <a href="#">reservations@aurum.in</a>
+      <a href="#">Marine Drive, Mumbai, India</a>
+      <a href="#">Concierge Chat</a>
+      <a href="#">Membership</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© MMXXIV AURUM Hotel & Residences. All rights reserved.</span>
+    <div class="footer-awards">
+      <div class="award-badge">Forbes 5★</div>
+      <div class="award-badge">AAA Five Diamond</div>
+      <div class="award-badge">Condé Nast Gold List</div>
+    </div>
+    <div>
+      <a href="#">Privacy</a> &nbsp;·&nbsp;
+      <a href="#">Terms</a> &nbsp;·&nbsp;
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════ -->
+<script src="script.js"></script>
+</body>
+</html>
